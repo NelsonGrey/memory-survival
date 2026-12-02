@@ -9,8 +9,11 @@ name: CI
 # it if a copy were present on the runner.
 
 on:
+  # Push must include the branch that contains this file. A pull_request run
+  # can otherwise stay on the develop copy, which only requested macOS and
+  # never scheduled.
   push:
-    branches: [main, staging, develop]
+    branches: [main, staging, develop, 'nelsongrey/**']
   pull_request:
     branches: [main, staging, develop]
 
