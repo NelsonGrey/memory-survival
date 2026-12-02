@@ -6,19 +6,26 @@ import 'package:memory_survival/game/explain.dart';
 import 'package:memory_survival/game/game_controller.dart';
 import 'package:memory_survival/game/game_screen.dart';
 import 'package:memory_survival/gamecenter/fake_game_center_progress_service.dart';
+import 'package:memory_survival/gamecenter/game_center_connection.dart';
 import 'package:memory_survival/main.dart';
 import 'package:memory_survival/settings/best_score.dart';
 import 'package:memory_survival/shell/shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-AppServices fakeServices() => AppServices(
-  consent: FakeConsentService(),
-  entitlement: FakeEntitlementService(),
-  ads: FakeAdService(),
-  auth: FakePlatformGameAuthService(),
-  progress: FakeGameCenterProgressService(),
-  openUrl: (_) async {},
-);
+AppServices fakeServices() {
+  final auth = FakePlatformGameAuthService();
+  return AppServices(
+    // The first-run prompt is iOS/macOS-only in production. Tests opt in
+    // so the same path runs on the Linux CI runner.
+    connection: GameCenterConnection(auth: auth, supported: true),
+    consent: FakeConsentService(),
+    entitlement: FakeEntitlementService(),
+    ads: FakeAdService(),
+    auth: auth,
+    progress: FakeGameCenterProgressService(),
+    openUrl: (_) async {},
+  );
+}
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));

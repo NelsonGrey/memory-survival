@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:memory_survival/app/app_services.dart';
 import 'package:memory_survival/gamecenter/fake_game_center_progress_service.dart';
+import 'package:memory_survival/gamecenter/game_center_connection.dart';
 import 'package:memory_survival/main.dart';
 import 'package:memory_survival/shell/shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,11 +12,13 @@ void main() {
   testWidgets('app starts on the home screen and opens Settings', (
     tester,
   ) async {
+    final auth = FakePlatformGameAuthService();
     final services = AppServices(
+      connection: GameCenterConnection(auth: auth, supported: true),
       consent: FakeConsentService(),
       entitlement: FakeEntitlementService(),
       ads: FakeAdService(),
-      auth: FakePlatformGameAuthService(),
+      auth: auth,
       progress: FakeGameCenterProgressService(),
       openUrl: (_) async {},
     );
