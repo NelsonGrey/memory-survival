@@ -13,7 +13,7 @@ on:
   # can otherwise stay on the develop copy, which only requested macOS and
   # never scheduled.
   push:
-    branches: [main, staging, develop, 'nelsongrey/**']
+    branches: [main, staging, develop, 'nelsongrey/**', 'dependabot/**']
   pull_request:
     branches: [main, staging, develop]
 
