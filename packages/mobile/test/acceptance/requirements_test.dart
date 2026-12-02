@@ -27,12 +27,15 @@ AppServices _services({bool connected = false}) {
   _ads = FakeAdService();
   _gameCenter = FakeGameCenterProgressService();
   _entitlement = FakeEntitlementService();
+  final auth = FakePlatformGameAuthService();
   return AppServices(
-    connection: connected ? GameCenterConnection.connectedFake() : null,
+    connection: connected
+        ? GameCenterConnection.connectedFake(auth)
+        : GameCenterConnection(auth: auth, supported: true),
     consent: FakeConsentService(),
     entitlement: _entitlement,
     ads: _ads,
-    auth: FakePlatformGameAuthService(),
+    auth: auth,
     progress: _gameCenter,
     openUrl: (_) async {},
   );

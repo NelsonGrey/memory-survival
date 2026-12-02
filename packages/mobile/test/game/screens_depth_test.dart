@@ -18,12 +18,15 @@ FakeGameCenterProgressService? lastProgress;
 AppServices fakeServices({bool connected = false}) {
   final progress = FakeGameCenterProgressService();
   lastProgress = progress;
+  final auth = FakePlatformGameAuthService();
   return AppServices(
-    connection: connected ? GameCenterConnection.connectedFake() : null,
+    connection: connected
+        ? GameCenterConnection.connectedFake(auth)
+        : GameCenterConnection(auth: auth, supported: true),
     consent: FakeConsentService(),
     entitlement: FakeEntitlementService(),
     ads: FakeAdService(),
-    auth: FakePlatformGameAuthService(),
+    auth: auth,
     progress: progress,
     openUrl: (_) async {},
   );

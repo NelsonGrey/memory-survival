@@ -42,3 +42,6 @@ id_rsa*
 
 # Scratch capture/render output (final marketing assets live under marketing/)
 packages/mobile/output/
+
+# Local promotional content
+/promotional/
