@@ -305,9 +305,10 @@ platform :ios do
       # release."). Do not override it with a placeholder.
       submission_information: {
         # true: AppServices.initialize (app_services.dart) runs
-        # UmpConsentService.requestConsent before ads load, which shows the
-        # App Tracking Transparency prompt as part of GDPR/UMP consent, so
-        # this app does use IDFA for ad personalization.
+        # UmpConsentService.requestConsent before ads load. That shows the
+        # GDPR/UMP form, then the App Tracking Transparency prompt
+        # (TrackingAuthorization, which asks only if UMP has not), so this
+        # app does use IDFA for ad personalization.
         add_id_info_uses_idfa: true,
         idfa_use_case: [1, 5],
         idfa_uses_attribution: false,

@@ -19,12 +19,19 @@ pages live on the Nelson Grey site, under `games/memory-survival/` in the
 These pages are live (checked 2026-11-13). Use them for App Store Connect's
 Privacy Policy URL and Support URL, and Play Console's Privacy Policy URL.
 
-The privacy policy currently says Game Center stores a copy of campaign
-progress in saved games. The app does not call `saveCloudProgress` /
-`loadCloudProgress`; progress is on-device only, and the in-app Game Center
-copy does not promise cross-device sync. Before submission, update that
-policy in the `nelson-grey` repo so it matches the app, or ship saved-game
-sync. This repo does not carry the legal text.
+The app does not call `saveCloudProgress` / `loadCloudProgress`; progress
+is on-device only. The `nelson-grey` repo was corrected to say so (PR #33,
+on `main` since 2026-12-04, privacy and terms dated November 13, 2026). On
+2026-12-14 the live privacy page still showed the October 3 text promising
+Game Center sync across devices, and the live support page still said
+progress is synced through Game Center, so the production deploy of `main`
+had not gone out. Before submission, check that the live pages show the
+November 13 text. This repo does not carry the legal text.
+
+The privacy policy says the game shows Apple's App Tracking Transparency
+prompt before AdMob uses the advertising identifier. The app asks through
+`TrackingAuthorization` after the UMP form, whether or not an IDFA explainer
+message is published in AdMob.
 
 ## Apple App Store Connect
 

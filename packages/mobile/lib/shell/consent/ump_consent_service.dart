@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'consent_service.dart';
+import 'tracking_authorization.dart';
 
-/// Real [ConsentService] using Google's User Messaging Platform, which
-/// covers both GDPR consent and (via its iOS integration) App Tracking
-/// Transparency in one flow.
+/// Real [ConsentService] using Google's User Messaging Platform for GDPR
+/// consent, followed on iOS by the App Tracking Transparency prompt.
+///
+/// UMP covers ATT only when an IDFA explainer message is published in AdMob,
+/// so [TrackingAuthorization] asks afterwards whenever nothing has asked yet.
 ///
 /// The form is shown only when the SDK says one is required, and ads are
 /// requested only when [ConsentInformation.canRequestAds] says so. A hung
@@ -14,6 +17,10 @@ import 'consent_service.dart';
 /// player is still reading when that cap expires still updates [changes]
 /// when they finally dismiss it.
 class UmpConsentService implements ConsentService {
+  UmpConsentService({TrackingAuthorization? tracking})
+    : _tracking = tracking ?? TrackingAuthorization();
+
+  final TrackingAuthorization _tracking;
   bool _canRequestAds = false;
   bool _privacyOptionsRequired = false;
   final _changes = StreamController<void>.broadcast();
@@ -29,6 +36,12 @@ class UmpConsentService implements ConsentService {
 
   @override
   Future<void> requestConsent() async {
+    await _requestUmpConsent();
+    // After the UMP form, as Google recommends, and before any ad request.
+    await _tracking.requestIfNeeded();
+  }
+
+  Future<void> _requestUmpConsent() async {
     final updated = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
