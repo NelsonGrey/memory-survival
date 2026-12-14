@@ -80,7 +80,7 @@ Bundle/package ID base: `com.memorysurvival`
 | Deliverable | Platform | Identifier | Status |
 | --- | --- | --- | --- |
 | Android app | Google Play | `com.memorysurvival.app.android` | Kept buildable; no tester group yet, Play Console listing not yet created (see [docs/STORE_SETUP.md](docs/STORE_SETUP.md)) |
-| iOS app | Apple App Store Connect | `com.memorysurvival.app.ios` | App record, listing, Game Center, and the Remove Ads purchase exist. ASC preflight passed on 2026-11-09 against build 4 (version 1.0, Prepare for Submission). Upload a new build after code changes (see [docs/STORE_SETUP.md](docs/STORE_SETUP.md)) |
+| iOS app | Apple App Store Connect | `com.memorysurvival.app.ios` | App record, listing, Game Center, and the Remove Ads purchase exist. ASC preflight passed on 2026-11-09 against build 4 (version 1.0, Prepare for Submission). Build 5 has been in TestFlight since 2026-12-03; build 6 adds the tracking permission prompt and has to be uploaded before submission. Upload a new build after code changes (see [docs/STORE_SETUP.md](docs/STORE_SETUP.md)) |
 
 ## Store setup still required manually
 

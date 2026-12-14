@@ -19,6 +19,23 @@ def required_env(name)
   value
 end
 
+# App Review notes for the App Store version, shared by the metadata and
+# submit lanes so the two never drift.
+APP_REVIEW_NOTES = "No account or demo credentials are needed. The full game (endless " \
+  "runs, the daily run and all 36 scenarios) is playable without signing in. " \
+  "Game Center sign-in is offered once on first launch; tap Not now to skip it. " \
+  "It never blocks play and can be connected later in Settings.\n\n" \
+  "The one in-app purchase, Remove Ads ($2.99, non-consumable), is on Home > " \
+  "Settings, with Restore Purchases under it. It removes the banner and " \
+  "interstitial ads.\n\n" \
+  "Ads are served by Google AdMob. On first launch the app shows Google's " \
+  "consent form where it is required (EEA and UK), then Apple's App Tracking " \
+  "Transparency prompt, before any ad is requested. Ads still show, " \
+  "non-personalized, if tracking is declined. Banners appear on menus, " \
+  "results and the pause screen, never during play; one interstitial may " \
+  "show when leaving a finished scenario.\n\n" \
+  "Progress is stored on the device only. There is no server or account system."
+
 default_platform(:ios)
 
 platform :ios do
@@ -263,10 +280,7 @@ platform :ios do
         last_name: "Nelson",
         phone_number: required_env("BETA_CONTACT_PHONE"),
         email_address: required_env("BETA_FEEDBACK_EMAIL"),
-        notes: "No account or demo credentials needed — the full game (endless runs, " \
-          "the daily run and all 36 scenarios) is playable with no sign-in. Game " \
-          "Center sign-in is offered but optional and never blocks play. The one " \
-          "in-app purchase, Remove Ads, hides the banner ads."
+        notes: APP_REVIEW_NOTES
       },
       # precheck's IAP-metadata inspection requires Apple ID/2FA auth, not
       # API-key auth — this app authenticates with an API key, so precheck's
@@ -295,19 +309,17 @@ platform :ios do
         last_name: "Nelson",
         phone_number: required_env("BETA_CONTACT_PHONE"),
         email_address: required_env("BETA_FEEDBACK_EMAIL"),
-        notes: "No account or demo credentials needed — the full game (endless runs, " \
-          "the daily run and all 36 scenarios) is playable with no sign-in. Game " \
-          "Center sign-in is offered but optional and never blocks play. The one " \
-          "in-app purchase, Remove Ads, hides the banner ads."
+        notes: APP_REVIEW_NOTES
       },
       precheck_include_in_app_purchases: false,
       # What's New comes from metadata/en-US/release_notes.txt ("First
       # release."). Do not override it with a placeholder.
       submission_information: {
         # true: AppServices.initialize (app_services.dart) runs
-        # UmpConsentService.requestConsent before ads load, which shows the
-        # App Tracking Transparency prompt as part of GDPR/UMP consent, so
-        # this app does use IDFA for ad personalization.
+        # UmpConsentService.requestConsent before ads load. That shows the
+        # GDPR/UMP form, then the App Tracking Transparency prompt
+        # (TrackingAuthorization, which asks only if UMP has not), so this
+        # app does use IDFA for ad personalization.
         add_id_info_uses_idfa: true,
         idfa_use_case: [1, 5],
         idfa_uses_attribution: false,
